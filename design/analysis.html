@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis — BIG3 Cut</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .title { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin-top: 8px; }
+  .range { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--s1); padding: 4px; border-radius: 12px; margin-top: 12px; }
+  .range button { height: 34px; border-radius: 9px; font-size: 13px; font-weight: 700; color: var(--t2); }
+  .range button.on { background: var(--s3); color: var(--t1); }
+
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .kpi { background: var(--s1); border-radius: var(--r-card); padding: 14px 16px; }
+  .kpi .v { font-size: 28px; font-weight: 700; margin-top: 6px; }
+  .kpi .v small { font-size: 13px; color: var(--t2); font-weight: 600; margin-left: 2px; }
+  .kpi .note { font-size: 12px; color: var(--t2); margin-top: 6px; }
+  .kpi .note.ok { color: var(--accent); }
+
+  .chart { background: var(--s1); border-radius: var(--r-card); padding: 16px; margin-top: 8px; }
+  .chart-h { display: flex; justify-content: space-between; align-items: baseline; }
+  .chart-h .v { font-size: 22px; font-weight: 700; }
+
+  .total { display: flex; align-items: baseline; gap: 10px; }
+  .total .n { font-size: var(--fs-big); font-weight: 700; }
+  .total .d { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .mini { display: grid; grid-template-columns: 28px 1fr 64px; align-items: center; height: 58px; gap: 8px; }
+  .mini + .mini { border-top: .5px solid var(--hairline); }
+  .mini .l { font-size: 15px; font-weight: 800; color: var(--t2); }
+  .mini .val { text-align: right; font-variant-numeric: tabular-nums; }
+  .mini .val b { display: block; font-size: 17px; }
+  .mini .val span { font-size: 12px; color: var(--accent); font-weight: 700; }
+
+  .ai { margin-top: 8px; background: var(--s1); border-radius: var(--r-card); padding: 16px; }
+  .ai .label { color: var(--t2); }
+  .ai p { font-size: 15px; margin-top: 6px; line-height: 1.55; }
+  .ai .act { display: flex; gap: 8px; margin-top: 12px; }
+  .ai .act button { height: 44px; padding: 0 16px; border-radius: 14px; font-size: 15px; font-weight: 700; background: var(--s2); }
+  .ai .act button.y { background: var(--t1); color: var(--bg); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar"><span class="num">22:05</span><span>●●● ▮</span></div>
+  <div class="scroll">
+    <div class="title">分析</div>
+    <div class="range"><button>4W</button><button class="on">12W</button><button>1Y</button></div>
+
+    <div class="kpis num">
+      <div class="kpi"><div class="label">推定TDEE（14日）</div><div class="v">2,640<small>kcal</small></div><div class="note">初期推定より −130</div></div>
+      <div class="kpi"><div class="label">73kg 到達予測</div><div class="v">4月24日</div><div class="note ok">大会 5/16 に間に合う</div></div>
+    </div>
+
+    <!-- weight chart -->
+    <div class="chart">
+      <div class="chart-h"><span class="label">体重 · 7日移動平均</span><span class="v num">80.1<span class="sub" style="font-size:13px"> kg</span></span></div>
+      <svg width="326" height="170" viewBox="0 0 326 170" style="margin-top:10px">
+        <g stroke="rgba(255,255,255,.08)"><line x1="0" y1="20" x2="300" y2="20"/><line x1="0" y1="80" x2="300" y2="80"/><line x1="0" y1="140" x2="300" y2="140"/></g>
+        <g fill="#8A8A93" font-size="11" font-family="-apple-system" text-anchor="end"><text x="326" y="24">82</text><text x="326" y="84">78</text><text x="326" y="144">74</text></g>
+        <!-- forecast band -->
+        <path d="M200 60 L296 98 L296 122 L200 66 Z" fill="rgba(198,255,61,.10)"/>
+        <path d="M200 63 L296 110" stroke="#C6FF3D" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+        <!-- target line -->
+        <line x1="0" y1="155" x2="300" y2="155" stroke="#A1A1A8" stroke-dasharray="5 5" stroke-width="1"/>
+        <text x="4" y="150" fill="#A1A1A8" font-size="11" font-family="-apple-system">目標 73kg</text>
+        <!-- daily dots -->
+        <g fill="#8A8A93" opacity=".5">
+          <circle cx="4" cy="32" r="2"/><circle cx="12" cy="26" r="2"/><circle cx="20" cy="34" r="2"/><circle cx="28" cy="30" r="2"/><circle cx="36" cy="38" r="2"/><circle cx="44" cy="31" r="2"/><circle cx="52" cy="40" r="2"/><circle cx="60" cy="36" r="2"/><circle cx="68" cy="44" r="2"/><circle cx="76" cy="38" r="2"/><circle cx="84" cy="46" r="2"/><circle cx="92" cy="42" r="2"/><circle cx="100" cy="49" r="2"/><circle cx="108" cy="45" r="2"/><circle cx="116" cy="52" r="2"/><circle cx="124" cy="47" r="2"/><circle cx="132" cy="50" r="2"/><circle cx="140" cy="56" r="2"/><circle cx="148" cy="51" r="2"/><circle cx="156" cy="57" r="2"/><circle cx="164" cy="54" r="2"/><circle cx="172" cy="61" r="2"/><circle cx="180" cy="56" r="2"/><circle cx="188" cy="63" r="2"/><circle cx="196" cy="60" r="2"/>
+        </g>
+        <path d="M4 30 C40 34, 80 41, 120 48 S180 58, 200 62" fill="none" stroke="#C6FF3D" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="200" cy="62" r="4.5" fill="#C6FF3D"/>
+        <text x="206" y="56" fill="#F2F2F5" font-size="12" font-weight="700" font-family="-apple-system">今日</text>
+        <text x="250" y="132" fill="#C6FF3D" font-size="11" font-weight="700" font-family="-apple-system">予測</text>
+      </svg>
+      <div class="sub num" style="margin-top:6px">ペース −0.65%/週 · 推奨 0.5〜0.7%</div>
+    </div>
+
+    <!-- e1RM -->
+    <div class="chart">
+      <div class="label">推定1RM 合計</div>
+      <div class="total num"><span class="n">405<span class="sub" style="font-size:15px"> kg</span></span><span class="d">+10 kg</span><span class="sub">ブロック開始比</span></div>
+      <div style="margin-top:8px">
+        <div class="mini"><span class="l">S</span>
+          <svg width="200" height="36" viewBox="0 0 200 36"><path d="M2 26 L50 24 L100 20 L150 16 L198 12" fill="none" stroke="#F2F2F5" stroke-width="2.5" stroke-linecap="round"/><circle cx="198" cy="12" r="3.5" fill="#F2F2F5"/></svg>
+          <span class="val"><b>142.5</b><span>+2.5</span></span></div>
+        <div class="mini"><span class="l">B</span>
+          <svg width="200" height="36" viewBox="0 0 200 36"><path d="M2 24 L50 24 L100 21 L150 21 L198 16" fill="none" stroke="#F2F2F5" stroke-width="2.5" stroke-linecap="round"/><circle cx="198" cy="16" r="3.5" fill="#F2F2F5"/></svg>
+          <span class="val"><b>107.5</b><span>+2.5</span></span></div>
+        <div class="mini"><span class="l">D</span>
+          <svg width="200" height="36" viewBox="0 0 200 36"><path d="M2 30 L50 26 L100 22 L150 14 L198 8" fill="none" stroke="#FFC53D" stroke-width="2.5" stroke-linecap="round"/><circle cx="198" cy="8" r="3.5" fill="#FFC53D"/></svg>
+          <span class="val"><b style="color:var(--pr)">155</b><span>+5 PR</span></span></div>
+      </div>
+    </div>
+
+    <div class="ai">
+      <div class="label">今週の見直し</div>
+      <p>体重はペースどおりで、推定1RMも伸びています。目標カロリーは <b class="num">2,330 kcal</b> のまま据え置きを提案します。</p>
+      <div class="act"><button class="y">据え置く</button><button>詳細を見る</button></div>
+    </div>
+  </div>
+
+  <nav class="tabbar">
+    <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg>ホーム</div>
+    <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>トレーニング</div>
+    <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 2.5-3 6s1 4 3 4v8"/></svg>食事</div>
+    <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/></svg>分析</div>
+  </nav>
+  <div class="home-ind"></div>
+</div>
+</body>
+</html>

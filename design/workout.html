@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout — BIG3 Cut</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 44px; }
+  .nav .meta { font-size: 13px; font-weight: 700; color: var(--t2); }
+  .nav .end { font-size: 15px; font-weight: 600; color: var(--t2); background: var(--s1); height: 34px; padding: 0 14px; border-radius: 17px; }
+  .ex-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 4px -16px 0; padding: 0 16px; }
+  .ex-tabs .chip { flex: none; height: 34px; font-size: 13px; }
+  .ex-tabs .chip.done { color: var(--t3); }
+  .ex-tabs .chip.done::before { content: ""; width: 6px; height: 6px; border-radius: 3px; background: var(--accent); }
+
+  .ex-name { margin-top: 20px; font-size: 15px; font-weight: 600; color: var(--t2); display: flex; justify-content: space-between; }
+  .target { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; }
+  .target .w { font-size: var(--fs-hero); font-weight: 800; }
+  .target .u { font-size: 22px; font-weight: 700; color: var(--t2); }
+  .target .x { font-size: 34px; font-weight: 700; margin-left: 2px; }
+  .target .rpe { font-size: 22px; color: var(--t2); font-weight: 700; margin-left: 4px; }
+  .target-sub { font-size: 13px; color: var(--t2); margin-top: 8px; }
+
+  .plates { margin-top: 16px; background: var(--s1); border-radius: var(--r-card); padding: 14px 16px; display: flex; align-items: center; gap: 14px; }
+  .bar-viz { display: flex; align-items: center; height: 64px; }
+  .sleeve { width: 18px; height: 8px; background: #6b6b72; border-radius: 2px; }
+  .collar { width: 6px; height: 22px; background: #8a8a93; border-radius: 2px; margin-right: 2px; }
+  .plate { width: 12px; border-radius: 3px; margin-right: 2px; }
+  .plate-txt { font-size: 13px; color: var(--t2); line-height: 1.5; }
+  .plate-txt b { color: var(--t1); font-size: 15px; font-variant-numeric: tabular-nums; }
+
+  .sets { margin-top: 20px; display: grid; gap: 6px; }
+  .group-label { font-size: 12px; font-weight: 700; color: var(--t3); margin: 10px 0 2px 4px; }
+  .row { height: var(--h-row); border-radius: var(--r-row); background: var(--s1); display: grid; grid-template-columns: 36px 1fr 56px 40px; align-items: center; padding: 0 14px 0 12px; }
+  .row .i { font-size: 13px; font-weight: 700; color: var(--t3); }
+  .row .lw { font-size: 20px; font-weight: 700; }
+  .row .lw small { font-size: 13px; color: var(--t2); font-weight: 600; }
+  .row .r { font-size: 15px; font-weight: 700; color: var(--t2); text-align: right; padding-right: 10px; }
+  .check { width: 30px; height: 30px; border-radius: 15px; box-shadow: inset 0 0 0 2px var(--s3); justify-self: end; display: grid; place-items: center; }
+  .row.done .check { background: var(--accent); box-shadow: none; color: var(--on-accent); }
+  .row.warm { height: 44px; background: transparent; }
+  .row.warm .lw { font-size: 15px; font-weight: 600; color: var(--t2); }
+  .row.warm .check { width: 22px; height: 22px; border-radius: 11px; }
+  .row.cur { background: var(--s2); box-shadow: inset 3px 0 0 var(--accent); }
+  .row.cur .r { color: var(--t3); font-weight: 600; }
+  .row.pr { box-shadow: inset 0 0 0 1px rgba(255,197,61,.45); }
+
+  .rpe-pick { background: var(--s2); border-radius: var(--r-row); padding: 12px; }
+  .rpe-pick .label { margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .rpe-chips { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .rpe-chips button { height: 44px; border-radius: 10px; background: var(--s3); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--t2); }
+  .rpe-chips button.on { background: var(--t1); color: var(--bg); }
+
+  .timer { position: absolute; left: 16px; right: 16px; bottom: 30px; height: 64px; border-radius: 32px; background: rgba(28,28,31,.82); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.14); display: flex; align-items: center; padding: 0 10px 0 12px; gap: 12px; }
+  .timer .t { font-size: 28px; font-weight: 800; }
+  .timer .tl { font-size: 12px; color: var(--t2); font-weight: 600; line-height: 1.2; }
+  .timer .sp { flex: 1; }
+  .timer button { height: 44px; padding: 0 14px; border-radius: 22px; background: var(--s3); font-size: 15px; font-weight: 700; }
+  .timer button.skip { background: var(--t1); color: var(--bg); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar"><span class="num">19:26</span><span>●●● ▮</span></div>
+  <div class="scroll" style="padding-bottom:120px">
+    <div class="nav"><span class="meta num">Day1 · Block1 W3 · 32:10</span><button class="end">終了</button></div>
+    <div class="ex-tabs">
+      <span class="chip on">スクワット</span><span class="chip">ベンチ</span><span class="chip">ブルガリアン</span><span class="chip">懸垂</span><span class="chip">プレスダウン</span><span class="chip">膝コロ</span>
+    </div>
+
+    <div class="ex-name"><span>バックオフ 2 / 4</span><span class="num">e1RM 140</span></div>
+    <div class="target num"><span class="w">112.5</span><span class="u">kg</span><span class="x">× 3</span><span class="rpe">80%</span></div>
+    <div class="target-sub">トップセットがRPE 8で予定どおり。重量はそのままです。</div>
+
+    <div class="plates">
+      <div class="bar-viz">
+        <span class="sleeve"></span><span class="collar"></span>
+        <span class="plate" style="height:62px;background:var(--plate-25)"></span>
+        <span class="plate" style="height:62px;background:var(--plate-20)"></span>
+        <span class="plate" style="height:24px;width:7px;background:var(--plate-small)"></span>
+        <span class="sleeve" style="width:26px"></span>
+      </div>
+      <div class="plate-txt">片側 <b class="num">25 + 20 + 1.25</b><br>バー 20kg・カラーなし</div>
+    </div>
+
+    <div class="sets">
+      <div class="group-label">ウォームアップ · 5セット済み</div>
+      <div class="row warm done"><span class="i">W</span><span class="lw num">20 · 47.5 · 72.5 · 90 · 105</span><span></span><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span></div>
+
+      <div class="group-label">本番</div>
+      <div class="row done pr"><span class="i">TOP</span><span class="lw num">120 <small>kg</small> × 3 &nbsp;<span class="badge-pr">3RM PR</span></span><span class="r num">@8</span><span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span></div>
+      <div class="row done"><span class="i num">1</span><span class="lw num">112.5 <small>kg</small> × 3</span><span class="r num">@7.5</span><span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span></div>
+      <div class="rpe-pick">
+        <div class="label"><span>セット1のきつさ（RPE）</span><span class="t3">取り消す</span></div>
+        <div class="rpe-chips num"><button>6.5</button><button>7</button><button class="on">7.5</button><button>8</button><button>8.5</button><button>9</button><button>9.5</button><button>10</button></div>
+      </div>
+      <div class="row cur"><span class="i num">2</span><span class="lw num">112.5 <small>kg</small> × 3</span><span class="r">—</span><span class="check"></span></div>
+      <div class="row"><span class="i num">3</span><span class="lw num">112.5 <small>kg</small> × 3</span><span class="r">—</span><span class="check"></span></div>
+      <div class="row"><span class="i num">4</span><span class="lw num">112.5 <small>kg</small> × 3</span><span class="r">—</span><span class="check"></span></div>
+    </div>
+  </div>
+
+  <div class="timer">
+    <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#26262A" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="#C6FF3D" stroke-width="4" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="47" transform="rotate(-90 22 22)"/></svg>
+    <div><div class="t num">1:45</div></div>
+    <div class="tl">レスト<br><span class="num">/ 3:00</span></div>
+    <span class="sp"></span>
+    <button class="num">+30秒</button>
+    <button class="skip">スキップ</button>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</body>
+</html>

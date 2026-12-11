@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start — BIG3 Cut</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 44px; }
+  .nav .back { color: var(--t2); font-size: 17px; display: flex; align-items: center; gap: 2px; }
+  .title { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
+  .q { margin-top: var(--sp5); }
+  .q .label { display: block; margin-bottom: 10px; }
+  .seg { display: grid; gap: 6px; background: var(--s1); padding: 4px; border-radius: 16px; }
+  .seg button { height: 48px; border-radius: 12px; font-size: 15px; font-weight: 600; color: var(--t2); }
+  .seg button.on { background: var(--s3); color: var(--t1); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.12); }
+  .seg.c5 { grid-template-columns: repeat(5, 1fr); }
+  .seg.c4 { grid-template-columns: repeat(4, 1fr); }
+  .scale-ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--t3); }
+
+  .swap { margin-top: var(--sp5); background: var(--s1); border-radius: var(--r-card); padding: 16px; box-shadow: inset 3px 0 0 var(--warn); }
+  .swap-h { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--warn); }
+  .swap-why { font-size: 13px; color: var(--t2); margin-top: 4px; }
+  .diff { display: grid; grid-template-columns: 1fr 24px 1fr; align-items: center; margin-top: 14px; }
+  .diff .from, .diff .to { background: var(--s2); border-radius: var(--r-row); padding: 10px 12px; }
+  .diff .from { opacity: .6; }
+  .diff .from .v { text-decoration: line-through; text-decoration-color: var(--t3); }
+  .diff .k { font-size: 12px; color: var(--t2); font-weight: 600; }
+  .diff .v { font-size: 20px; font-weight: 700; margin: 4px 0 6px; }
+  .diff .r { font-size: 12px; color: var(--t2); line-height: 1.2; }
+  .diff .arrow { text-align: center; color: var(--t3); }
+  .swap-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .swap-actions button { height: 48px; border-radius: 14px; font-weight: 700; font-size: 15px; }
+  .swap-actions .yes { background: var(--t1); color: var(--bg); }
+  .swap-actions .no { background: var(--s2); color: var(--t2); }
+
+  .days { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-top: 10px; }
+  .day { flex: none; width: 112px; height: 76px; border-radius: 16px; background: var(--s1); padding: 10px 12px; text-align: left; position: relative; }
+  .day .d { font-size: 17px; font-weight: 700; }
+  .day .m { font-size: 12px; color: var(--t2); margin-top: 2px; line-height: 1.35; }
+  .day.on { background: var(--s2); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .day .next { position: absolute; top: 10px; right: 10px; font-size: 11px; font-weight: 800; color: var(--accent); }
+  .free { margin-top: 10px; font-size: 15px; color: var(--t2); text-align: center; }
+
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px 34px; background: linear-gradient(to top, var(--bg) 70%, rgba(10,10,11,0)); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar"><span class="num">18:40</span><span>●●● ▮</span></div>
+  <div class="scroll" style="padding-bottom:160px">
+    <div class="nav"><span class="back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>ホーム</span><span class="sub">1/2</span></div>
+    <div class="title">今日の体調</div>
+
+    <div class="q">
+      <span class="label">睡眠時間</span>
+      <div class="seg c5 num">
+        <button>〜4h</button><button class="on">5h</button><button>6h</button><button>7h</button><button>8h〜</button>
+      </div>
+    </div>
+    <div class="q">
+      <span class="label">疲労感</span>
+      <div class="seg c5 num">
+        <button>1</button><button>2</button><button class="on">3</button><button>4</button><button>5</button>
+      </div>
+      <div class="scale-ends"><span>元気</span><span>ヘトヘト</span></div>
+    </div>
+    <div class="q">
+      <span class="label">勤務</span>
+      <div class="seg c4">
+        <button>日勤</button><button>当直</button><button class="on">明け</button><button>休み</button>
+      </div>
+    </div>
+
+    <div class="swap">
+      <div class="swap-h"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>軽い日に入れ替えを推奨</div>
+      <div class="swap-why">当直明け・睡眠5h。24時間以内のトップセットは見送ります。</div>
+      <div class="diff">
+        <div class="from"><div class="k">Day2 デッド</div><div class="v num">130×3</div><div class="r num">@8 トップ</div></div>
+        <div class="arrow">→</div>
+        <div class="to"><div class="k">Day3 スクワット軽</div><div class="v num">90×5×3</div><div class="r num">@6 上限7</div></div>
+      </div>
+      <div class="swap-actions"><button class="yes">入れ替える</button><button class="no">そのまま</button></div>
+    </div>
+
+    <div class="q">
+      <span class="label">メニュー</span>
+      <div class="days">
+        <button class="day"><div class="d">Day1</div><div class="m">S重 · B重</div></button>
+        <button class="day"><div class="d">Day2</div><div class="m">D重 · B軽</div><span class="next">次</span></button>
+        <button class="day on"><div class="d">Day3</div><div class="m">S軽 · Bボリューム</div></button>
+        <button class="day"><div class="d">追加日</div><div class="m">Bポーズ · 補助</div></button>
+      </div>
+      <div class="free">メニューなしで自由に記録</div>
+    </div>
+  </div>
+  <div class="bottom">
+    <button class="btn-primary">Day3 を始める</button>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</body>
+</html>

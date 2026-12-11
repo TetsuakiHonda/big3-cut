@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home — BIG3 Cut</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 4px; }
+  .context { font-size: 13px; font-weight: 600; color: var(--t2); display: flex; gap: 10px; align-items: center; }
+  .context .dot { width: 4px; height: 4px; border-radius: 2px; background: var(--t3); }
+  .gear { width: 40px; height: 40px; border-radius: 20px; background: var(--s1); display: grid; place-items: center; color: var(--t2); }
+  .date { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
+
+  .hero { margin-top: var(--sp5); background: var(--s1); border-radius: 24px; padding: 20px 20px 16px; }
+  .hero-meta { display: flex; justify-content: space-between; align-items: center; }
+  .pill { font-size: 13px; font-weight: 700; color: var(--accent); background: rgba(198,255,61,.1); padding: 4px 10px; border-radius: 8px; }
+  .hero-lift { margin-top: 18px; font-size: 15px; color: var(--t2); font-weight: 600; }
+  .hero-num { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; }
+  .hero-num .w { font-size: var(--fs-hero); font-weight: 800; }
+  .hero-num .u { font-size: 22px; font-weight: 700; color: var(--t2); }
+  .hero-num .x { font-size: 34px; font-weight: 700; margin-left: 4px; }
+  .hero-num .rpe { font-size: 22px; font-weight: 700; color: var(--t2); margin-left: 6px; }
+  .hero-list { margin-top: 16px; display: grid; gap: 10px; }
+  .hero-list div { display: flex; justify-content: space-between; font-size: 15px; }
+  .hero-list span:first-child { color: var(--t2); }
+  .hero-list span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .hero .btn-primary { margin-top: 20px; }
+
+  .kcal { display: flex; align-items: baseline; gap: 6px; }
+  .kcal .n { font-size: var(--fs-big); font-weight: 700; }
+  .macro { display: grid; grid-template-columns: 20px 1fr 76px; gap: 10px; align-items: center; margin-top: 12px; font-size: 13px; }
+  .macro b { font-weight: 700; color: var(--t2); }
+  .macro .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--t2); }
+  .macro .v em { font-style: normal; color: var(--t1); font-weight: 600; }
+  .meals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+  .meal { height: 64px; border-radius: var(--r-row); background: var(--s2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 13px; color: var(--t2); position: relative; overflow: hidden; }
+  .meal .k { font-size: 15px; font-weight: 700; color: var(--t1); font-variant-numeric: tabular-nums; }
+  .meal.empty { background: transparent; box-shadow: inset 0 0 0 1px var(--s3); }
+  .meal.empty .k { color: var(--t3); font-weight: 600; }
+  .meal .ph { position: absolute; inset: 0; background: linear-gradient(135deg,#3a2f22,#5a4630); opacity: .35; }
+
+  .weight { display: flex; justify-content: space-between; align-items: center; }
+  .wv { display: flex; align-items: baseline; gap: 4px; }
+  .wv .n { font-size: var(--fs-big); font-weight: 700; }
+  .trend { text-align: right; }
+  .trend .d { font-size: 17px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .spark { margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar"><span class="num">7:12</span><span>●●● ▮</span></div>
+  <div class="scroll">
+    <div class="top">
+      <div class="context"><span>減量 4週目</span><span class="dot"></span><span>日勤</span><span class="dot"></span><span>73kgまで 6.8kg</span></div>
+      <button class="gear" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+    <div class="date">12月11日 金</div>
+
+    <!-- hero: next workout -->
+    <div class="hero">
+      <div class="hero-meta">
+        <span class="pill">Day2 · Block1 W3</span>
+        <span class="sub num">約75分</span>
+      </div>
+      <div class="hero-lift">デッドリフト トップセット</div>
+      <div class="hero-num num">
+        <span class="w">130</span><span class="u">kg</span><span class="x">× 3</span><span class="rpe">@8</span>
+      </div>
+      <div class="hero-list">
+        <div><span>バックオフ</span><span>120 kg × 3 × 4</span></div>
+        <div><span>ベンチ（ポーズ・軽）</span><span>67.5 kg × 4 × 4</span></div>
+        <div><span>補助</span><span>ミリタリー · 懸垂 · ロウ · 膝コロ</span></div>
+      </div>
+      <button class="btn-primary">トレーニングを開始
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <!-- nutrition -->
+    <div class="section">
+      <div class="section-head"><span class="h">食事</span><span class="sub num">目標 2,330 kcal</span></div>
+      <div class="panel">
+        <div class="kcal num"><span class="n">1,090</span><span class="sub">kcal 残り</span></div>
+        <div class="macro"><b>P</b><div class="bar"><i style="width:56%;background:var(--accent)"></i></div><span class="v num"><em>98</em> / 175g</span></div>
+        <div class="macro"><b>F</b><div class="bar"><i style="width:49%"></i></div><span class="v num"><em>32</em> / 65g</span></div>
+        <div class="macro"><b>C</b><div class="bar"><i style="width:54%"></i></div><span class="v num"><em>140</em> / 260g</span></div>
+        <div class="meals">
+          <div class="meal"><span class="ph"></span><span style="position:relative">朝</span><span class="k" style="position:relative">520</span></div>
+          <div class="meal"><span class="ph"></span><span style="position:relative">昼</span><span class="k" style="position:relative">720</span></div>
+          <div class="meal empty"><span>夕</span><span class="k">＋</span></div>
+          <div class="meal empty"><span>間食</span><span class="k">＋</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- weight -->
+    <div class="section">
+      <div class="section-head"><span class="h">体重</span><span class="sub">今朝 6:48</span></div>
+      <div class="panel">
+        <div class="weight">
+          <div class="wv num"><span class="n">79.8</span><span class="sub">kg</span></div>
+          <div class="trend">
+            <div class="d">−0.52 kg/週</div>
+            <div class="label">7日平均 80.1 · 目標ペース内</div>
+          </div>
+        </div>
+        <svg class="spark" width="326" height="56" viewBox="0 0 326 56">
+          <line x1="0" y1="50" x2="326" y2="50" stroke="rgba(255,255,255,.08)"/>
+          <g fill="#8A8A93" opacity=".55">
+            <circle cx="6" cy="10" r="2.5"/><circle cx="30" cy="16" r="2.5"/><circle cx="54" cy="8" r="2.5"/><circle cx="78" cy="18" r="2.5"/><circle cx="102" cy="15" r="2.5"/><circle cx="126" cy="22" r="2.5"/><circle cx="150" cy="19" r="2.5"/><circle cx="174" cy="27" r="2.5"/><circle cx="198" cy="24" r="2.5"/><circle cx="222" cy="31" r="2.5"/><circle cx="246" cy="28" r="2.5"/><circle cx="270" cy="36" r="2.5"/><circle cx="294" cy="33" r="2.5"/>
+          </g>
+          <path d="M6 12 C60 13, 100 17, 150 21 S240 29, 318 36" fill="none" stroke="#C6FF3D" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="318" cy="36" r="4.5" fill="#C6FF3D"/>
+        </svg>
+        <button class="btn-secondary" style="width:100%;margin-top:12px;height:48px;font-size:15px">歩数・痛みメモを記録</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tabbar">
+    <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg>ホーム</div>
+    <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>トレーニング</div>
+    <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 2.5-3 6s1 4 3 4v8"/></svg>食事</div>
+    <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/></svg>分析</div>
+  </nav>
+  <div class="home-ind"></div>
+</div>
+</body>
+</html>
